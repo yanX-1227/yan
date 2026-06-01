@@ -140,30 +140,46 @@ test result: ok. 56 passed; 0 failed; 0 ignored; 0 measured
 
 ## 六、PR 工作流实践
 
-### 6.1 PR 创建步骤
+### 6.1 实际 Git 操作记录
 
-1. **创建功能分支**
+**初始化 Git 仓库：**
 ```bash
-git checkout develop/v2.8.0
-git checkout -b feature/ai-parser-limit
+git init
+git add Cargo.toml src/ .gitignore week-*.md ...
+git commit --allow-empty -m "Initial commit"
 ```
 
-2. **开发并提交**
+**创建 develop 分支：**
 ```bash
-# 实现 LIMIT 语法
-git add crates/parser/src/lexer.rs
-git add crates/parser/src/parser.rs
-git add crates/parser/src/ast.rs
-git add crates/parser/tests/parser_test.rs
-
-git commit -m "feat(parser): add LIMIT and OFFSET support"
-git push origin feature/ai-parser-limit
+git checkout -b develop/v2.8.0
 ```
 
-3. **创建 PR**
+**创建功能分支：**
+```bash
+git checkout -b feature/week9-lab
+```
+
+**开发并提交：**
+```bash
+# 创建 README.md
+git add README.md
+git commit -m "feat: add README with project description"
+```
+
+**查看分支状态：**
+```bash
+git log --oneline --graph --decorate --all
+* 938d407 (HEAD -> feature/week9-lab) feat: add README with project description
+* 1c77461 (master, develop/v2.8.0) Initial commit
+* 71ee20d Initial commit: SQLRustGo v0.1.0
+```
+
+### 6.2 PR 创建步骤（理论演示）
+
+1. **在 GitHub 上创建 PR**
 - 访问 GitHub 仓库
 - 点击 "Compare & pull request"
-- 选择 `feature/ai-parser-limit` → `develop/v2.8.0`
+- 选择 `feature/week9-lab` → `develop/v2.8.0`
 - 填写 PR 描述
 
 ### 6.2 PR 描述模板
